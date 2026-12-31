@@ -8,6 +8,71 @@
     <script src="./index.js" defer></script>
   </head>
   <body>
-    <h1>Hello World</h1>
+    <h1>My Library</h1>
+    <div class="app-container">
+      <div class="control-panel">
+        <p>Add a new book</p>
+        <button id="new-book-btn">Create!</button>
+      </div>
+      <div class="form-container">
+        <form action="#">
+          <div>
+            <label for="title">Title</label>
+            <input type="text" name="title" id="title" />
+          </div>
+          <div>
+            <label for="author">Author</label>
+            <input type="text" name="author" id="author" />
+          </div>
+          <div>
+            <label for="book-label">Label</label>
+            <input type="text" name="label" id="book-label" />
+          </div>
+          <div>
+            <label for="pages">Pages</label>
+            <input type="number" name="pages" id="pages" />
+          </div>
+          <div>
+            <label for="price">Price</label>
+            <input type="tel" name="price" id="price" />
+          </div>
+          <button type="submit">Ok</button>
+          <button type="reset">Reset</button>
+          <button type="button">Cancel</button>
+        </form>
+      </div>
+      <div class="books">
+        <div class="books-data">
+          <div class="line-title">
+            <p class="book-key">Title:</p>
+            <p class="book-value"></p>
+          </div>
+          <div class="line-author">
+            <p class="book-key">Author:</p>
+            <p class="book-value"></p>
+          </div>
+          <div class="line-label">
+            <p class="book-key">Label:</p>
+            <p class="book-value"></p>
+          </div>
+          <div class="line-pageQty">
+            <p class="book-key">Pages:</p>
+            <p class="book-value"></p>
+          </div>
+          <div class="line-price">
+            <p class="book-key">Price:</p>
+            <p class="book-value"></p>
+          </div>
+          <div class="line-read">
+            <p class="book-key">Read:</p>
+            <p class="book-value"></p>
+          </div>
+        </div>
+        <div class="book-buttons" bookId="the id of the book">
+          <button class="delete-book-btn">Delete</button>
+          <button class="toggle-read-book-btn">Toggle Read</button>
+        </div>
+      </div>
+    </div>
   </body>
 </html>
