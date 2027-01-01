@@ -20,42 +20,38 @@
           Create!
         </button>
       </div>
-      <dialog class="form-container" id="form-modal-dialog">
-        <form action="#">
-          <div id="title-input">
-            <label for="title">Title</label>
-            <input type="text" name="title" id="title" required />
-          </div>
-          <div id="author-input">
-            <label for="author">Author</label>
-            <input type="text" name="author" id="author" required />
-          </div>
-          <div id="label-input">
-            <label for="book-label">Label</label>
-            <input type="text" name="label" id="book-label" />
-          </div>
-          <div id="pages-input">
-            <label for="pages">Pages</label>
-            <input type="number" name="pages" id="pages" />
-          </div>
-          <div id="price-input">
-            <label for="price">Price</label>
-            <input type="tel" name="price" id="price" />
-          </div>
-          <div id="buttons-input">
-            <button type="submit">Ok</button>
-            <button type="reset">Reset</button>
-            <button
-              type="button"
-              commandfor="form-modal-dialog"
-              command="close"
-            >
-              Cancel
-            </button>
-          </div>
-        </form>
-      </dialog>
       <div id="book-list"></div>
     </div>
+    <dialog class="form-container" id="form-modal-dialog">
+      <form action="#" id="dialog-form">
+        <div id="title-input">
+          <label for="title">Title</label>
+          <input type="text" name="title" id="title" required />
+        </div>
+        <div id="author-input">
+          <label for="author">Author</label>
+          <input type="text" name="author" id="author" required />
+        </div>
+        <div id="label-input">
+          <label for="book-label">Label</label>
+          <input type="text" name="label" id="book-label" />
+        </div>
+        <div id="pages-input">
+          <label for="pages">Pages</label>
+          <input type="number" name="pages" id="pages" />
+        </div>
+        <div id="price-input">
+          <label for="price">Price</label>
+          <input type="tel" name="price" id="price" />
+        </div>
+        <div id="buttons-input">
+          <button type="submit" id="form-ok-button">Ok</button>
+          <button type="reset">Reset</button>
+          <button type="button" commandfor="form-modal-dialog" command="close">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>

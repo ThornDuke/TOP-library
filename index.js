@@ -111,7 +111,7 @@ function Book(title, author, pageQty, label, price) {
 
 function addBookToLibrary(title, author, pageQty, label, price) {
   let book = new Book(title, author, pageQty, label, price);
-  library.push(book);
+  library.unshift(book); // add at first place
 }
 
 function card(id, title, author, pageQty, label, price, read) {
@@ -223,4 +223,26 @@ bookList.addEventListener('click', (e) => {
   }
 });
 
-// ...
+let dialog = document.querySelector('.form-container');
+let dialogForm = document.querySelector('#dialog-form');
+
+dialog.addEventListener('toggle', (e) => {
+  // reset the form on open
+  if (e.newState === 'open') {
+    dialogForm.reset();
+  }
+});
+
+dialogForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  let bookTitle = document.querySelector('#title').value;
+  let bookAuthor = document.querySelector('#author').value;
+  if (bookTitle !== '' && bookAuthor !== '') {
+    let bookLabel = document.querySelector('#book-label').value;
+    let bookPages = document.querySelector('#pages').value;
+    let bookPrice = document.querySelector('#price').value;
+    addBookToLibrary(bookTitle, bookAuthor, bookPages, bookLabel, bookPrice);
+    renderBackBookCards();
+    dialog.close();
+  }
+});
