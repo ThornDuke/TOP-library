@@ -172,7 +172,8 @@ function card(id, title, author, pageQty, label, price, read) {
   return bookCard;
 }
 
-function insertBookCards(books) {
+function showBookCards(books) {
+  // Creates the cards with the books
   for (let book of books) {
     let bookList = document.querySelector('#book-list');
     let bookCard = card(
@@ -188,4 +189,27 @@ function insertBookCards(books) {
   }
 }
 
-insertBookCards(library);
+showBookCards(library);
+
+function renderBackBookCards() {
+  let bookList = document.querySelector('#book-list');
+  bookList.replaceChildren();
+  showBookCards(library);
+}
+
+// add event listeners to the buttons
+const bookList = document.querySelector('#book-list');
+
+bookList.addEventListener('click', (e) => {
+  const toggleBtn = e.target.closest('.toggle-read-book-btn');
+  if (!toggleBtn) return;
+
+  const bookId = toggleBtn.closest('[data-book-id]').dataset.bookId;
+  const book = library.find((book) => book.id === bookId);
+  if (!book) return;
+
+  book.read = !book.read;
+  renderBackBookCards();
+});
+
+// ...
