@@ -120,10 +120,12 @@ function card(id, title, author, pageQty, label, price, read) {
     bookLine.classList.add(...classlist);
 
     let keyLine = document.createElement('p');
+    keyLine.classList.add('book-key');
     keyLine.innerText = `${key}:`;
     bookLine.appendChild(keyLine);
 
     let valueLine = document.createElement('p');
+    valueLine.classList.add('book-value');
     valueLine.innerText = value;
     bookLine.appendChild(valueLine);
 
@@ -133,7 +135,6 @@ function card(id, title, author, pageQty, label, price, read) {
   let bookCard = document.createElement('div');
   bookCard.classList.add('book-card');
   bookCard.setAttribute('data-book-id', id);
-
   bookCard.appendChild(
     createBookLine(['book-line', 'line-title'], 'Title', title),
   );
@@ -170,3 +171,21 @@ function card(id, title, author, pageQty, label, price, read) {
 
   return bookCard;
 }
+
+function insertBookCards(books) {
+  for (let book of books) {
+    let bookList = document.querySelector('#book-list');
+    let bookCard = card(
+      book.id,
+      book.title,
+      book.author,
+      book.pageQty,
+      book.label,
+      book.price,
+      book.read,
+    );
+    bookList.appendChild(bookCard);
+  }
+}
+
+insertBookCards(library);
