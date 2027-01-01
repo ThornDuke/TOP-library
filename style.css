@@ -110,3 +110,82 @@ form {
   padding: 5px 0;
   width: 80px;
 }
+
+.book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 66%;
+}
+
+.book-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr 150px;
+  grid-template-rows: repeat(3, 1fr);
+  row-gap: 5px;
+  border: 2px outset #ffb121;
+  background-color: #f4ffc2;
+  border-radius: 20px;
+  padding: 15px 15px;
+}
+
+.line-title {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+}
+
+.line-author {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+
+.line-label {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+}
+
+.line-pageQty {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+
+.line-price {
+  grid-column: 1 / 2;
+  grid-row: 3 / 4;
+}
+
+.line-read {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+}
+
+.book-line {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.book-buttons {
+  grid-column: 3 / 4;
+  grid-row: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+}
+
+.book-buttons button {
+  width: 100%;
+  padding: 7.5px 0;
+}
+
+.book-key {
+  width: 20%;
+}
+
+.book-value {
+  flex-grow: 1;
+  font-weight: bold;
+}
