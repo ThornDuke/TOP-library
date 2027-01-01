@@ -116,6 +116,11 @@ function addBookToLibrary(title, author, pageQty, label, price) {
 
 function card(id, title, author, pageQty, label, price, read) {
   function createBookLine(classlist, key, value) {
+    let explicitValue = value;
+    if (key === 'Read') {
+      explicitValue = value ? 'Already read' : 'Not yet read';
+    }
+
     let bookLine = document.createElement('div');
     bookLine.classList.add(...classlist);
 
@@ -126,7 +131,7 @@ function card(id, title, author, pageQty, label, price, read) {
 
     let valueLine = document.createElement('p');
     valueLine.classList.add('book-value');
-    valueLine.innerText = value;
+    valueLine.innerText = explicitValue;
     bookLine.appendChild(valueLine);
 
     return bookLine;
@@ -202,14 +207,20 @@ const bookList = document.querySelector('#book-list');
 
 bookList.addEventListener('click', (e) => {
   const toggleBtn = e.target.closest('.toggle-read-book-btn');
-  if (!toggleBtn) return;
-
-  const bookId = toggleBtn.closest('[data-book-id]').dataset.bookId;
-  const book = library.find((book) => book.id === bookId);
-  if (!book) return;
-
-  book.read = !book.read;
-  renderBackBookCards();
+  const deleteBtn = e.target.closest('.delete-book-btn');
+  if (toggleBtn) {
+    const bookId = toggleBtn.closest('[data-book-id]').dataset.bookId;
+    const book = library.find((book) => book.id === bookId);
+    if (!book) return;
+    book.read = !book.read;
+    renderBackBookCards();
+  } else if (deleteBtn) {
+    const bookId = deleteBtn.closest('[data-book-id]').dataset.bookId;
+    const bookIndex = library.findIndex((book) => book.id === bookId);
+    if (bookIndex <= -1) return;
+    library.splice(bookIndex, 1);
+    renderBackBookCards();
+  }
 });
 
 // ...
