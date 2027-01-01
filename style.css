@@ -111,7 +111,7 @@ form {
   width: 80px;
 }
 
-.book-list {
+#book-list {
   display: flex;
   flex-direction: column;
   gap: 15px;

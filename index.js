@@ -106,9 +106,67 @@ function Book(title, author, pageQty, label, price) {
   this.pageQty = pageQty;
   this.label = label;
   this.price = price;
+  this.read = false;
 }
 
 function addBookToLibrary(title, author, pageQty, label, price) {
   let book = new Book(title, author, pageQty, label, price);
   library.push(book);
+}
+
+function card(id, title, author, pageQty, label, price, read) {
+  function createBookLine(classlist, key, value) {
+    let bookLine = document.createElement('div');
+    bookLine.classList.add(...classlist);
+
+    let keyLine = document.createElement('p');
+    keyLine.innerText = `${key}:`;
+    bookLine.appendChild(keyLine);
+
+    let valueLine = document.createElement('p');
+    valueLine.innerText = value;
+    bookLine.appendChild(valueLine);
+
+    return bookLine;
+  }
+
+  let bookCard = document.createElement('div');
+  bookCard.classList.add('book-card');
+  bookCard.setAttribute('data-book-id', id);
+
+  bookCard.appendChild(
+    createBookLine(['book-line', 'line-title'], 'Title', title),
+  );
+  bookCard.appendChild(
+    createBookLine(['book-line', 'line-author'], 'Author', author),
+  );
+  bookCard.appendChild(
+    createBookLine(['book-line', 'line-label'], 'Label', label),
+  );
+  bookCard.appendChild(
+    createBookLine(['book-line', 'line-pageQty'], 'Pages', pageQty),
+  );
+  bookCard.appendChild(
+    createBookLine(['book-line', 'line-price'], 'Price', price),
+  );
+  bookCard.appendChild(
+    createBookLine(['book-line', 'line-read'], 'Read', read),
+  );
+
+  let toggleBtn = document.createElement('button');
+  toggleBtn.classList.add('toggle-read-book-btn');
+  toggleBtn.innerText = 'Toggle Read';
+
+  let deleteBtn = document.createElement('button');
+  deleteBtn.classList.add('delete-book-btn');
+  deleteBtn.innerText = 'Delete';
+
+  let btnContainer = document.createElement('div');
+  btnContainer.classList.add('book-buttons');
+  btnContainer.appendChild(deleteBtn);
+  btnContainer.appendChild(toggleBtn);
+
+  bookCard.appendChild(btnContainer);
+
+  return bookCard;
 }
