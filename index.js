@@ -1,4 +1,4 @@
-const library = [
+const mockedBooks = [
   {
     id: 'b646a361-296c-4929-a36c-6d358250ad7e',
     title: 'The Pragmatic Programmer',
@@ -109,6 +109,15 @@ function Book(title, author, pageQty, label, price) {
   this.read = false;
 }
 
+Book.prototype.toggleRead = function () {
+  this.read = !this.read;
+};
+
+const library = mockedBooks.map(
+  (book) =>
+    new Book(book.title, book.author, book.pageQty, book.label, book.price),
+);
+
 function addBookToLibrary(title, author, pageQty, label, price) {
   let book = new Book(title, author, pageQty, label, price);
   library.unshift(book); // add at first place
@@ -212,7 +221,7 @@ bookList.addEventListener('click', (e) => {
     const bookId = toggleBtn.closest('[data-book-id]').dataset.bookId;
     const book = library.find((book) => book.id === bookId);
     if (!book) return;
-    book.read = !book.read;
+    book.toggleRead();
     renderBackBookCards();
   } else if (deleteBtn) {
     const bookId = deleteBtn.closest('[data-book-id]').dataset.bookId;
